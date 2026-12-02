@@ -43,8 +43,8 @@ The tests use an in-memory SQLite database, so no PostgreSQL server is needed.
 
 ```bash
 docker compose up --build
-curl http://localhost:8000/health
-curl http://localhost:8000/ready
+curl http://localhost:8080/health
+curl http://localhost:8080/ready
 ```
 
 ## Configuration
@@ -52,8 +52,8 @@ curl http://localhost:8000/ready
 | Variable          | Default                                           | Meaning                               |
 |-------------------|---------------------------------------------------|---------------------------------------|
 | `DATABASE_URL`    | `postgresql+psycopg2://app:app@localhost:5432/app` | SQLAlchemy database URL               |
-| `DB_POOL_SIZE`    | `5`                                               | Persistent connections per process    |
-| `DB_MAX_OVERFLOW` | `5`                                               | Extra burst connections per process   |
+| `DB_POOL_SIZE`    | `10`                                              | Persistent connections per process    |
+| `DB_MAX_OVERFLOW` | `10`                                              | Extra burst connections per process   |
 | `DB_POOL_TIMEOUT` | `30`                                              | Seconds to wait for a free connection |
 
 ## Deploying to Kubernetes
